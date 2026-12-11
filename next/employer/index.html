@@ -141,27 +141,102 @@
       <p class="tools">Python · Manim</p>
     </section>
     <section id="betaflix">
-      <div class="panel pipeline">
-        <svg viewBox="0 0 340 286" role="img" aria-label="A question about a handbook figure goes to the model with the figure. Compare its answer to a reference read from that same figure.">
-          <g fill="none" stroke="currentColor">
-            <g transform="translate(23 16)">
-              <path d="M0 0H51L65 14V76H0Z M51 0V14H65 M10 15H40 M10 22H32 M10 64H55 M10 58V32H55V58Z M10 41H55 M10 50H55 M25 32V58 M40 32V58"/>
-            </g>
-            <g marker-end="url(#arrow)">
-              <path d="M55 92V144"/><path d="M89 57H270V144"/>
-              <path d="M55 169V211H170V234"/><path d="M270 169V211H170V234"/>
-            </g>
-          </g>
-          <g fill="currentColor" font-size="15">
-            <text x="189" y="31">FAA handbook figure</text><text x="189" y="48">+ question</text>
-            <text x="60" y="162">Model answer</text><text x="269" y="162">Reference</text>
-            <text x="170" y="257" fill="#f5c77e">Compare answers</text>
-          </g>
-        </svg>
-      </div>
       <h2>BetaFlix</h2>
-      <p>From January 2024 to mid-2026, I worked on a retrieval-augmented chatbot server under Dr. O’Neal. I evaluated how well models read diagrams, tables and figures from public-domain FAA Aviation Maintenance Technician handbooks.</p>
-      <p class="tools">Retrieval-augmented generation (RAG) · Visual question answering</p>
+      <p>How much of a maintenance manual disappears when you only search the text? A part might appear as a single letter in a schematic. Its specifications might sit in a table, and the only way to identify a tool might be its drawing.</p>
+      <p>Our Louisiana Tech team worked with BetaFlix under Dr. O’Neal on a retrieval-augmented generation (RAG) assistant. It had to answer a maintainer’s question in plain language and pull the right figure from a long PDF. The entire system ran locally, so the manuals and questions stayed on our hardware.</p>
+      <p class="tools">January 2024 – mid-2026 · Document retrieval and visual question answering</p>
+
+      <figure class="panel comparison">
+        <h3>Which letter marks both diamond-shaped circuits?</h3>
+        <div class="row">
+          <div class="examples" role="group" aria-label="Evidence for the example question">
+            <button aria-pressed="false" value="caption">Caption only</button>
+            <button aria-pressed="true" value="image">With image</button>
+            <button aria-pressed="false" value="detail">Detail</button>
+          </div>
+          <a href="faa-9-80.png">Full figure ↗</a>
+        </div>
+        <div class="evidence">
+          <div class="drawing"><img src="faa-9-80.png" width="1324" height="864" loading="lazy" alt="FAA generator schematic. Two diamond shapes in the center each have a K beside the top corner."></div>
+          <blockquote hidden>“Speed control circuit for an AC alternator with constant-speed drive.”</blockquote>
+        </div>
+        <div role="status">
+          <p hidden>The caption tells us what the circuit does. It leaves out the shapes and their labels, so we can’t recover the letter.</p>
+          <p><strong>K</strong> appears just above the upper corner of each diamond. The drawing preserves the link between the letter and the symbol.</p>
+          <p hidden>Both diamonds carry the same label, <strong>K</strong>. Even a caption that mentioned the two shapes could leave that shared label out.</p>
+        </div>
+      </figure>
+      <p class="tools">Illustrative question and caption. Figure adapted from the FAA’s <cite>Aviation Maintenance Technician Handbook — Airframe</cite>, FAA-H-8083-31A, Vol. 1, Fig. 9-80. U.S. government work, public domain.</p>
+
+      <h3>From a PDF to an illustrated answer</h3>
+      <div class="panel pipeline">
+        <div class="row">
+          <button id="trace">Play pipeline</button>
+          <span role="status"></span>
+        </div>
+        <ol>
+          <li>
+            <button><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 3H24L33 12V37H7Z M24 3V12H33 M12 17H27 M12 22H27 M12 27H21"/></svg>Partition the PDF</button>
+            <p>Unstructured separates the manual into passages, tables and images.</p>
+          </li>
+          <li>
+            <button><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 5H18V21H2Z M2 11H18 M2 16H18 M9 5V21 M22 12H38V26H22Z M22 23L28 17L34 23 M22 31H38 M22 35H32"/></svg>Prepare the figures</button>
+            <p>We structure tables into rows and columns. A local vision-language model writes a caption for each image.</p>
+          </li>
+          <li>
+            <button><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 10C5 2 35 2 35 10S5 18 5 10V30C5 38 35 38 35 30V10 M5 20C5 28 35 28 35 20"/></svg>Index both formats</button>
+            <p>Nomic text and vision embeddings place passages, captions and images in a shared 768-dimensional space in ChromaDB.</p>
+          </li>
+          <li>
+            <button><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 7H16 M3 12H13 M3 20H14V32H3Z M3 30L8 25L12 29 M34 18A9 9 0 1 1 16 18A9 9 0 1 1 34 18 M31 25L38 32"/></svg>Find the evidence</button>
+            <p>For each question, LlamaIndex retrieves text and images separately. A modality-gap offset adjusts for the difference in their scores so images can compete with text.</p>
+          </li>
+          <li>
+            <button><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 12L20 4L35 12L20 20Z M5 20L20 28L35 20 M5 28L20 36L35 28"/></svg>Generate the answer</button>
+            <p>Qwen models running locally through vLLM use the retrieved evidence to answer the maintainer’s question.</p>
+          </li>
+          <li>
+            <button><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 5H37V30H15L8 36V30H3Z M8 11H19V23H8Z M8 21L12 16L17 21 M24 12H32 M24 17H32 M24 22H29"/></svg>Return the figure</button>
+            <p>The maintainer can check the answer against the original drawing, including details the caption missed.</p>
+          </li>
+        </ol>
+      </div>
+
+      <h3>How we checked the answers</h3>
+      <p>I evaluated how well the models read figures in public FAA handbooks. Our team’s evaluation tool, <strong>bf-eval</strong>, measured semantic similarity with BERTScore and consistency with ROUGE-L. We tested faithfulness with natural language inference (NLI). A multimodal version checked whether the visual evidence supported the answer.</p>
+      <p>We also graded answers side by side. In 2024 and 2025 alone, our team hand-graded about <strong>17,000 responses</strong> to factual recall questions at Bloom’s level 1.</p>
+
+      <figure class="panel benchmarks">
+        <figcaption>Text RAG accuracy</figcaption>
+        <div>Early demo · 6 questions × 5 runs <strong>30/30</strong></div>
+        <div>125 questions · MiniLM + Llama 3.1 8B <strong>97–98%</strong></div>
+        <div>125 questions · Qwen2.5-32B <strong>93.6%</strong></div>
+        <div>100 questions · Qwen3-VL-30B-A3B <strong>98%</strong></div>
+      </figure>
+      <p class="tools">The last exam covered Bloom’s levels 1–5. The benchmarks used different question sets and configurations.</p>
+
+      <h3>When did the image help?</h3>
+      <p>In 2026 we hand-graded two answers to each of 594 questions. One used the image and the other used its caption. We excluded questions the figure couldn’t support. That left 479 fair comparisons.</p>
+
+      <figure class="panel outcomes">
+        <figcaption>Share of fair comparisons</figcaption>
+        <table>
+          <thead><tr><th scope="col">Figure</th><th scope="col">Image better</th><th scope="col">Text better</th><th scope="col">Tie</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Diagrams<small>171 of 235</small></th><td>12.3%</td><td>6.4%</td><td>81.3%</td></tr>
+            <tr><th scope="row">Tables<small>218 of 251</small></th><td>6.4%</td><td>8.3%</td><td>85.3%</td></tr>
+            <tr><th scope="row">Tools<small>90 of 108</small></th><td>14.4%</td><td>2.2%</td><td>83.3%</td></tr>
+          </tbody>
+        </table>
+        <small>Counts show fair comparisons out of all questions graded. Rounding can put totals just below 100%.</small>
+        <div class="benchmarks">
+          <h4>How often did graders favor the image on diagrams?</h4>
+          <div>Automated grading <strong>22.6%</strong></div>
+          <div>Human grading <strong>12.3%</strong></div>
+        </div>
+      </figure>
+      <p>Most comparisons ended in a tie. Seeing the image helped on roughly one in seven tool and equipment questions and one in eight diagram questions. On tables, the caption won slightly more often.</p>
+      <p>Automated grading nearly doubled the apparent benefit of seeing a diagram. We kept the original figures available and used human review to check when they actually helped.</p>
     </section>
     <div class="row"><a href="#opta">Back to trainer ↑</a><a href="../../demos/">All demos</a></div>
   </div>
@@ -170,6 +245,7 @@
 <script type="module" src="heat.js"></script>
 <script type="module" src="ladder.js"></script>
 <script type="module" src="tree.js"></script>
+<script type="module" src="betaflix.js"></script>
 <script>
 const sheet = document.querySelector("#sorter select");
 sheet.onchange = () => {
