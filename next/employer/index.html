@@ -43,9 +43,52 @@
       <p>Could an Arduino Opta, its I/O expansion and a power supply share the lab trainer’s rail? I laid out the assembly on a 240 mm DIN rail after checking the fit against the original 200 mm spec.</p>
       <p class="tools">CadQuery · STEP · Rev B concept with estimated frame and plate dimensions</p>
     </section>
+    <section id="heat">
+      <div class="panel chart">
+        <div class="legend"><span>Measured · A5</span><span>Simulated</span><span>Target · 110°F</span></div>
+        <canvas role="img" aria-label="Measured temperature climbs from 83.8°F past 110°F and settles near 110.3°F. The dashed amber line shows the adjustable simulation."></canvas>
+        <div class="gains">
+          <label>Kp<input name="Kp" type="range" min="0" max="10" step=".05" value="2.75"><output></output></label>
+          <label>Ki<input name="Ki" type="range" min="0" max=".2" step=".001" value=".03"><output></output></label>
+          <label>Kd<input name="Kd" type="range" min="0" max="30" step=".25" value="7"><output></output></label>
+        </div>
+        <div class="row"><small id="reading" aria-live="polite"></small><button id="reset">Reset gains</button></div>
+      </div>
+      <h2>Heat control</h2>
+      <p>The probe kept warming after the heater switched off. I wrote P, PI and PID controllers in ladder logic and compared logged runs with a Python model to tune the approach to 110°F.</p>
+      <p class="tools">Do-more PLC · PWM · Python</p>
+      <details>
+        <summary>How to read the curves</summary>
+        <p>The solid line samples the PLC temperature tag once a second. Run A5 used Kp 2.75, Ki 0.030 and Kd 7. Reset restores those gains. Try turning Ki down to zero and watch the gap at three minutes.</p>
+        <p>The simulation averages three samples, limits integral buildup near full output and assumes 1.3°F/s at full heat with proportional cooling toward 72°F. It approximates the bench response.</p>
+      </details>
+    </section>
+    <section id="sorter">
+      <div class="row">
+        <label>ConVision <select aria-label="ConVision wiring sheet">
+          <option value="wiring">Full wiring</option><option value="24v">24 V</option>
+          <option value="12v">12 V</option><option value="ac">AC</option><option value="vision">Vision</option>
+        </select></label>
+        <a href="wiring.svg">Open sheet</a>
+      </div>
+      <img loading="lazy" src="wiring.svg" alt="ConVision full wiring drawing">
+      <h2>ConVision sorter</h2>
+      <p>Our four-person capstone team combined Jetson Nano vision with a Do-more BRX PLC and three stepper motors to sort screws and bolts. I redrew Matt Williamson’s base CAD drawing, split it into circuits and checked the power budget for each supply.</p>
+      <p class="tools">BRX · Jetson Nano · draw.io · Design review drawings with unresolved crossings</p>
+      <div class="links"><a href="https://trylen22.github.io/convision-power-analysis/">Power analysis</a><a href="../../demos/sorter/">Sorter concept</a></div>
+    </section>
   </div>
 </main>
 <script type="module" src="trainer.js"></script>
+<script type="module" src="heat.js"></script>
+<script>
+const sheet = document.querySelector("#sorter select");
+sheet.onchange = () => {
+  const drawing = document.querySelector("#sorter img");
+  drawing.src = document.querySelector("#sorter a").href = sheet.value + ".svg";
+  drawing.alt = "ConVision " + sheet.selectedOptions[0].text + " drawing";
+};
+</script>
 <script>
 const links = [...document.querySelectorAll('nav a')];
 function markWork() {
