@@ -30,6 +30,7 @@ export async function mountLatech(host) {
   function size() {
     const w = host.clientWidth, h = host.clientHeight;
     renderer.setSize(w, h, false); ink.setSize(w, h);
+    ink.uniforms.px.value = dpr * Math.min(1, w / 240);
     camera.aspect = w / h;
     const fitW = 2.45 / (2 * Math.tan(THREE.MathUtils.degToRad(13)) * camera.aspect), fitH = 2.2 / (2 * Math.tan(THREE.MathUtils.degToRad(13)));
     camera.position.set(0, 0, Math.max(fitW, fitH));
