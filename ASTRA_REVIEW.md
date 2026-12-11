@@ -46,3 +46,30 @@ Observer  title  |         ink in black
 ```
 
 I ruled out repeating the front's pair of panels down the gallery. That would put the arm back in a box. Let the paper end at the threshold, the index shrink away on a phone, and each piece set its own scale.
+
+## What I changed and why
+
+**The front is one sheet.** The relief and the cat share a baseline. Their pictures, titles and actions are clickable together. At 390 × 844 you can read both invitations and reach the résumé, sorter concept and demo collection without scrolling. I used one first-person sentence for the mill and school. The engineering evidence lives one click deeper.
+
+**The scan opens into black.** I held the face still as the pen arrives, pulled back during the portrait turn and kept the camera moving through the layers. The sequence now takes about nine seconds after loading, including the fade. It runs once per session with an explicit replay. The native dialog keeps keyboard focus on Skip and supports Escape. A failed or stalled import releases the page.
+
+**The works get the space.** The observer lettering becomes a smaller signature above a desktop index. A single amber dot follows the current work. On phones the title closes up into a word and the pieces follow one another without a fixed overlay. I centered the short captions under the drawings after seeing the arm framed in black. The empty space around the block is part of the demonstration.
+
+**The arm waits for Play.** Its opening image is a 69 KB capture of the actual ink renderer. That defers roughly 3 MB of STL files. The camera now includes the far corner of the shelf. Play falls back to the captioned recording if the live model fails. The butterfly draws into 80 × 80 CSS pixels, starts a new curve at its current position when disturbed and fades while the arm runs. Reduced motion skips the intro, flight, automatic character animation and eye zoom. The transfer and films remain available by choice.
+
+**The smaller paths have endings.** Mortimer and the account marks are buttons. The opened eye offers a route to the mermaid. Her original credit appears verbatim on the film and beside its gallery preview. Bloom and the mermaid have visible pause and resume controls. The standalone prints scale as whole sheets and lead back to the wall. The studio uses its bundled Inter in place of a missing font request.
+
+### After
+
+| View | Desktop 1440×900 | Phone 390×844 |
+| --- | --- | --- |
+| Front | [![Front](docs/astra-review/after-home-desktop.png)](docs/astra-review/after-home-desktop.png) | [![Front](docs/astra-review/after-home-phone.png)](docs/astra-review/after-home-phone.png) |
+| Intro | [Skull](docs/astra-review/after-skull-desktop.png) | [Skull](docs/astra-review/after-skull-phone.png) |
+| Observer | [![First work](docs/astra-review/after-observer-desktop.png)](docs/astra-review/after-observer-desktop.png) | [![First work](docs/astra-review/after-observer-phone.png)](docs/astra-review/after-observer-phone.png) |
+| Paint | [Wall](docs/astra-review/after-paint-desktop.png) | [Wall](docs/astra-review/after-paint-phone.png) |
+
+### Checks and limits
+
+I followed the root redirect, entered through the cat, watched the scan and full shelf transfer, tested pause, Back, repeat entry, Escape, section links and keyboard activation, opened the pupil and both films, and loaded the six paint works. I compared the original eye, painting and mermaid credit markup, checked local HTML links and verified all 16 PNG dimensions. The front, observer, wall and studio fit at widths of 320, 390, 768, 900, 1024 and 1440 pixels.
+
+These are Chrome viewport checks on the RTX 4070. Actual phone GPU speed, battery use and mobile Safari remain unmeasured. The live 3D scenes still use Three.js from jsDelivr. I blocked that host to verify the gallery and recording fallback. The prompt studio still needs its external p5.js script. The new captions are my draft of Trylen’s voice.
