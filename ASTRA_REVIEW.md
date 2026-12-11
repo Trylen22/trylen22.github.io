@@ -83,11 +83,16 @@ These are Chrome viewport checks on the RTX 4070. Actual phone GPU speed, batter
 - [ ] Approve the course work for public display, including the A5 temperature series, PID assumptions, Lab 2 thresholds and adapted ladder demo.
 - [ ] Confirm ConVision team approval, Matt Williamson’s base CAD credit and Trylen’s redraw, circuit split and power analysis credit. Review the flagged wire crossings, preliminary supply assumptions and public power link before releasing the sheets.
 - [ ] Clear the anonymous sawmill description and synthetic walkthrough with the research team under Dr. Mike. No company or employee is named on the page.
-- [ ] Confirm the BetaFlix dates, Dr. O’Neal credit, public project name and high-level description. Check that the conceptual evaluation diagram is appropriate to share.
+- [ ] Confirm the BetaFlix dates, Dr. O’Neal credit, public project name and high-level description.
+- [ ] Confirm with Dr. O'Neal/BetaFlix that these published results and the stack description are OK to share publicly.
 
 ### What’s on the sheet
 
-I moved the résumé beside the front door and put the trainer behind it. The first thing a visitor can do is turn the assembly. I simplified the Rev B assembly mesh to a 311 KB GLB and used the same normal and depth renderer as the arm. It redraws on interaction and resize. The static view comes from that renderer. The trainer remains a layout study.
+I moved the résumé beside the front door and put the trainer behind it. The first thing a visitor can do is turn the assembly. The trainer remains a layout study. The new 162 KB GLB uses the Rev B STEP exterior with simplified stepped housings, terminal recesses and label faces based on the assembly geometry. The Opta sits between the PSU and the expansion. Small mounting contacts and clearances were simplified for the exterior union. Don’t use this mesh for fabrication.
+
+The previous 27,580 triangles included 865 duplicates and 41 degenerates. The replacement is one closed, consistently wound shell with 4,468 welded vertices and 8,976 unique, nondegenerate triangles. The viewer computes flat normals after expanding the indexed triangles.
+
+The old edge pass compared depth against camera distance. In Front view the shallow screen, controls and label steps fell below that threshold. Filtering across faces and displacing the samples could leave only fragments of small details. The trainer now uses 0.14–0.72 m clipping planes, half-float depths relative to the model center, and four exact samples per output pixel. It checks a neighbor’s distance from the local plane and the change in normal, with light hatching on shadow faces. The arm keeps its original shader. The static fallback uses the same new Angled render.
 
 The heat plot takes the nearest logged Temp value to each elapsed second from 0 through 180 in Final_A5.csv. The peak in that sample is 112.93°F. The simulation starts at the same temperature and gains. It combines the three-sample average and integral limits from pid_simulator.py with the heat and loss constants from find_optimal_pid.py. The measured overshoot that the model misses is worth seeing.
 
@@ -95,7 +100,9 @@ The sorter includes the color redraw and four individual circuit sheets. The lad
 
 **Mill confidentiality.** The source animation describes site-specific operating decisions and identifies equipment. I excluded all three recordings and all source assets. The new animation only borrows the idea of following a branch. Its readings, threshold, checks and outcomes are invented and captioned “illustrative data”.
 
-**BetaFlix confidentiality.** I used the supplied description and drew a generic figure-to-answer comparison. The page contains no private repository material, actual evaluation items, handbook extracts or results.
+**BetaFlix sources and limits.** The pipeline, stack and evaluation summary come from Trylen’s sponsor paragraphs, *Prior Experience* and *Highlights and Results*. The latter supplies both results tables. The early demo counted six questions over five runs. The multimodal percentages use 479 fair comparisons out of 594 graded questions. The tools row sums to 99.9% after rounding. The automated and human figures compare diagram wins.
+
+The [caption comparison](docs/astra-review/betaflix-figure.png) and [phone detail](docs/astra-review/betaflix-detail.png) use the supplied public-domain U.S. government figure from FAA-H-8083-31A, Vol. 1, Fig. 9-80. The question is illustrative. The [pipeline animation](docs/astra-review/betaflix-pipeline.png) and [results](docs/astra-review/betaflix-results.png) run in the page without model calls. No technical order material, private repository content, prompts, deployment details or individual evaluation questions are included.
 
 ### Before and after
 
@@ -106,8 +113,18 @@ The sorter includes the color redraw and four individual circuit sheets. The lad
 | New Employer page | [![Opta](docs/astra-review/employer-desktop.png)](docs/astra-review/employer-desktop.png) | [![Opta](docs/astra-review/employer-phone.png)](docs/astra-review/employer-phone.png) |
 | Heat control | [![PID](docs/astra-review/heat-desktop.png)](docs/astra-review/heat-desktop.png) | [![PID](docs/astra-review/heat-phone.png)](docs/astra-review/heat-phone.png) |
 
+#### Trainer ink pass
+
+Chrome on the RTX 4070 Laptop GPU, 1440×900 viewport. Select a capture to inspect the full panel.
+
+| View | Before · 4d2d60a | After · 8a155e7 |
+| --- | --- | --- |
+| Angled | [![Angled before](docs/astra-review/opta-angled-before.png)](docs/astra-review/opta-angled-before.png) | [![Angled after](docs/astra-review/opta-angled-after.png)](docs/astra-review/opta-angled-after.png) |
+| Front | [![Front before](docs/astra-review/opta-front-before.png)](docs/astra-review/opta-front-before.png) | [![Front after](docs/astra-review/opta-front-after.png)](docs/astra-review/opta-front-after.png) |
+| Side | [![Side before](docs/astra-review/opta-side-before.png)](docs/astra-review/opta-side-before.png) | [![Side after](docs/astra-review/opta-side-after.png)](docs/astra-review/opta-side-after.png) |
+
 ### Checks and limits
 
 Chrome reported ANGLE Vulkan on the NVIDIA GeForce RTX 4070 Laptop GPU. I routed local requests to checkout files in Playwright. I followed the Employer door, changed views, dragged and used arrow keys, checked all three gains and reset, decoded each wiring sheet, entered valid and invalid logic, exercised all three paths and replayed with reduced motion. Blocking jsDelivr left the static assembly visible and the converter functional. The power analysis returned HTTP 200.
 
-I checked horizontal fit at 320, 390, 768, 851, 900, 1024 and 1440 pixels. Phone captures use Chrome touch emulation at 1×. Physical phone performance and mobile Safari remain untested. The page is static and requires no build. Inter Tight uses Google Fonts and live orbit uses the existing Three.js CDN.
+I checked horizontal fit at 320, 390, 768, 851, 900, 1024 and 1440 pixels. The refreshed Employer captures use 1× Chrome viewports. I also exercised the three trainer presets under 2× touch emulation at 390×844, checked arrow and drag orbit, and blocked jsDelivr to verify the refreshed fallback. I switched between caption, image and detail, checked chart widths, and tested pipeline stage selection, reduced motion, pause, replay and completion. Physical phone performance and mobile Safari remain untested. The page is static and requires no build. Inter Tight uses Google Fonts and live orbit uses the existing Three.js CDN.
