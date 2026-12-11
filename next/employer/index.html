@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controls, automation and industrial AI · Trylen Stephens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="work.css">
+</head>
+<body>
+<main>
+  <header>
+    <a class="back" href="../">← Front page</a>
+    <div class="name">
+      <h1 aria-label="Trylen Stephens"><span class="l1">TR</span><span class="l2">YL–</span><span class="l3">EN <em class="sur">Stephens</em></span></h1>
+      <p>Controls, automation &amp; industrial AI</p>
+    </div>
+    <nav aria-label="Engineering projects">
+      <a href="#opta">Opta PLC trainer</a>
+      <a href="#heat">Heat control</a>
+      <a href="#sorter">ConVision sorter</a>
+      <a href="#logic">PLC logic</a>
+      <a href="#mill">Operator decision tree</a>
+      <a href="#betaflix">BetaFlix</a>
+    </nav>
+    <a class="resume" href="../../Trylen_Stephens_Resume.pdf">Résumé (PDF) ↗</a>
+  </header>
+  <div class="works">
+    <section id="opta">
+      <div class="panel trainer">
+        <img src="opta.png" alt="Oblique view of the Opta trainer with a touchscreen above a DIN rail and two feet supporting the frame.">
+        <canvas hidden tabindex="0" aria-label="Orbit the Opta trainer with the arrow keys or by dragging"></canvas>
+        <div class="views" hidden>
+          <button aria-pressed="true">Oblique</button><button aria-pressed="false">Front</button><button aria-pressed="false">Side</button>
+        </div>
+        <small>Assembly view</small>
+      </div>
+      <h2>Opta PLC trainer</h2>
+      <p>Could an Arduino Opta, its I/O expansion and a power supply share the lab trainer’s rail? I laid out the assembly on a 240 mm DIN rail after checking the fit against the original 200 mm spec.</p>
+      <p class="tools">CadQuery · STEP · Rev B concept with estimated frame and plate dimensions</p>
+    </section>
+  </div>
+</main>
+<script type="module" src="trainer.js"></script>
+<script>
+const links = [...document.querySelectorAll('nav a')];
+function markWork() {
+  const current = links.filter(a => document.querySelector(a.hash)?.getBoundingClientRect().top <= innerHeight * .45).pop() || links[0];
+  for (const link of links) {
+    if (link === current) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  }
+}
+markWork();
+addEventListener('scroll', markWork, {passive:true});
+addEventListener('resize', markWork);
+</script>
+</body>
+</html>

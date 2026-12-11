@@ -1,0 +1,52 @@
+main {
+  width:min(90%,1380px);
+  margin:auto;
+  display:grid;
+  grid-template-columns:28% minmax(0,1fr);
+  gap:6%;
+  padding:clamp(36px,5vw,80px) 0;
+}
+header {position:sticky;top:5vw;align-self:start;display:grid;gap:clamp(24px,5vh,60px);justify-items:start}
+a,button {color:inherit;text-underline-offset:.25em}
+button {font:inherit;border:0;background:none;cursor:pointer;padding:.45em 0}
+a:hover,button:hover,button[aria-pressed=true] {text-decoration:underline;text-underline-offset:.28em}
+.back,nav a {text-decoration:none}
+.name h1 {font-size:min(8vw,124px)}
+.name .sur {font-size:.27em}
+.name p {font-size:clamp(16px,1.4vw,22px);margin-top:1.3em;letter-spacing:-.02em}
+nav {display:grid;justify-items:start}
+nav a {position:relative;padding:.29em 0;font-size:clamp(16px,1.3vw,20px);color:var(--soft)}
+nav a[aria-current] {color:var(--ink);font-weight:500}
+nav a[aria-current]::before {content:'';position:absolute;right:calc(100% + 12px);top:calc(50% - 3px);background:currentColor;width:6px;height:6px;border-radius:50%}
+section {scroll-margin:5vw;margin-bottom:clamp(76px,10vw,172px)}
+section:last-of-type {margin-bottom:48px}
+h2 {font-size:clamp(32px,3.4vw,54px);font-weight:400;line-height:1.06;letter-spacing:-.045em;margin:.68em 0 .38em}
+section>p {font-size:clamp(17px,1.4vw,22px);line-height:1.43;max-width:60ch;text-wrap:pretty}
+.tools,small {font-size:clamp(14px,1.05vw,17px);line-height:1.4}
+.tools {margin-top:1em;color:var(--soft)}
+.panel {background:#000;color:#efeae2;--light:#f5c77e;position:relative}
+.trainer {aspect-ratio:1.56}
+.trainer img,.trainer canvas {position:absolute;width:100%;height:100%;object-fit:contain}
+.trainer canvas {touch-action:pan-y;cursor:grab}
+.trainer canvas:active {cursor:grabbing}
+.views {position:absolute;left:4%;top:5%}
+.views button {display:block;font-size:15px}
+.views button[aria-pressed=true] {color:var(--light)}
+.trainer small {position:absolute;bottom:5%;left:4%;pointer-events:none}
+@media(max-height:760px) and (min-width:851px){
+ header {gap:3vh;top:3vh;position:static}
+ .name h1 {font-size:min(8vw,11vh)}
+}
+@media(max-width:850px){
+ main {display:block;max-width:650px;padding:24px 0}
+ header {position:static;grid-template-columns:1fr auto;gap:28px 0;margin-bottom:28px}
+ .resume {grid-area:1/2}
+ .name {grid-column:1/-1}
+ .name h1 {font-size:clamp(64px,16vw,88px)}
+ .name .sur {font-size:23px}
+ .name p {margin-top:1em;font-size:18px}
+ nav {display:none}
+ .trainer {aspect-ratio:1/1.18}
+ .views {display:flex;gap:1.2em;top:2%}
+ .trainer small {bottom:3%}
+}
