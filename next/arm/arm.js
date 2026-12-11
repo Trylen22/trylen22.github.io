@@ -8,8 +8,8 @@ import { createInk, normalDepthMaterial } from '../ink.js';
 const BASE = new URL('./', import.meta.url);
 const SPEED = 1.6;   // the real program takes 27 s; a little faster reads better here
 
-export async function mountArm(host) {
-  const canvas = host.querySelector('canvas'), button = host.querySelector('.play');
+export async function mountArm(host, button) {
+  const canvas = host.querySelector('canvas');
   const run = await (await fetch(new URL('shelf-run.json', BASE))).json();
   const dpr = Math.min(devicePixelRatio || 1, 2);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false });
@@ -53,9 +53,9 @@ export async function mountArm(host) {
     const w = host.clientWidth, h = host.clientHeight;
     renderer.setSize(w, h, false); ink.setSize(w, h);
     camera.aspect = w / h;
-    // framed on the reach between the pickup spot and the shelf; pulls back on wide cards
-    const dist = 2150 * Math.max(1, 0.75 / camera.aspect) ** 0.35;
-    const look = new THREE.Vector3(150, -120, 190), dir = new THREE.Vector3(1, 0.85, 0.6).normalize();
+    // framed on the reach between the pickup spot and the shelf; pulls back on narrow screens
+    const dist = 1980 * Math.max(1, 1.5 / camera.aspect);
+    const look = new THREE.Vector3(155, -320, 200), dir = new THREE.Vector3(1, 0.85, 0.6).normalize();
     camera.position.copy(look).addScaledVector(dir, dist); camera.lookAt(look);
     camera.updateProjectionMatrix();
   }
@@ -64,21 +64,21 @@ export async function mountArm(host) {
   const frames = run.frames, dur = (frames.length - 1) / run.fps;
   function draw() { pose(frames[Math.min(frames.length - 1, Math.round(t * run.fps))]); ink.render(scene, camera); }
   function tick(now) {
-    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    const dt = Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now;
     t += dt * SPEED;
     ink.uniforms.boil.value = Math.floor(now / 250);
-    if (t >= dur) { t = dur; playing = false; button.textContent = 'Play again'; button.setAttribute('aria-pressed', 'false'); draw(); return; }
+    if (t >= dur) { t = dur; playing = false; delete host.dataset.playing; button.textContent = 'Play again'; draw(); return; }
     draw(); raf = requestAnimationFrame(tick);
   }
   button.addEventListener('click', () => {
-    if (playing) { playing = false; cancelAnimationFrame(raf); button.textContent = 'Play'; button.setAttribute('aria-pressed', 'false'); return; }
+    if (playing) { playing = false; delete host.dataset.playing; cancelAnimationFrame(raf); button.textContent = 'Play'; return; }
     if (t >= dur) t = 0;
-    playing = true; button.textContent = 'Pause'; button.setAttribute('aria-pressed', 'true');
+    playing = true; host.dataset.playing = '1'; button.textContent = 'Pause';
     last = performance.now(); raf = requestAnimationFrame(tick);
   });
   new ResizeObserver(() => { size(); draw(); }).observe(host);
   size(); draw();
   host.dataset.ready = '1';
   const q = new URLSearchParams(location.search).get('armt');   // ?armt=8 shows a moment, for checking frames
-  if (q) { t = parseFloat(q); draw(); }
+  if (q) { t = Math.max(0, Math.min(dur, Number(q) || 0)); draw(); }
 }

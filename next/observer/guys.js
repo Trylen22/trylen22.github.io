@@ -39,7 +39,7 @@ export async function mountGuys(host) {
       ctx.moveTo(x + j(1), y + j(2)); ctx.lineTo(x + s + j(3), y + j(4));
       ctx.lineTo(x + s + j(5), y + s + j(6)); ctx.lineTo(x + j(7), y + s + j(8)); ctx.closePath(); ctx.fill();
     }));
-    label.textContent = g.name;
+    if (label.textContent !== g.name) label.textContent = g.name;
   }
   function loop(now) {
     const dt = now - last;
