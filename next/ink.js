@@ -4,14 +4,15 @@ import * as THREE from 'three';
 
 export const INK = { ground: [0, 0, 0], pen: [0.937, 0.918, 0.886] };
 
-export function normalDepthMaterial() {
+export function normalDepthMaterial(depthOrigin = 0) {
   return new THREE.ShaderMaterial({
     side: THREE.DoubleSide,
+    uniforms: { depthOrigin: { value: depthOrigin } },
     vertexShader: `
-      varying vec3 vN; varying float vD;
+      uniform float depthOrigin; varying vec3 vN; varying float vD;
       void main(){
         vec4 mv = modelViewMatrix * vec4(position,1.0);
-        vN = normalize(normalMatrix * normal); vD = -mv.z;
+        vN = normalize(normalMatrix * normal); vD = -mv.z - depthOrigin;
         gl_Position = projectionMatrix * mv;
       }`,
     fragmentShader: `
@@ -23,7 +24,7 @@ export function normalDepthMaterial() {
   });
 }
 
-export function createInk(renderer, { dpr = 1, hatch = 6, wobble = 1.3 } = {}) {
+export function createInk(renderer, { dpr = 1, hatch = 6, wobble = 1.3, fragmentShader } = {}) {
   const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: true });
   const mat = new THREE.ShaderMaterial({
     uniforms: {
@@ -32,7 +33,7 @@ export function createInk(renderer, { dpr = 1, hatch = 6, wobble = 1.3 } = {}) {
       ground: { value: new THREE.Vector3(...INK.ground) }, pen: { value: new THREE.Vector3(...INK.pen) },
     },
     vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy,0.,1.); }`,
-    fragmentShader: `
+    fragmentShader: fragmentShader ?? `
       uniform sampler2D tND; uniform vec2 res; uniform float px, boil, sp, wob; uniform vec3 ground, pen;
       varying vec2 vUv;
       float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
