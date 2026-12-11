@@ -34,14 +34,15 @@ section>p {font-size:clamp(17px,1.4vw,22px);line-height:1.43;max-width:60ch;text
 .views button[aria-pressed=true] {color:var(--light)}
 .trainer small {position:absolute;bottom:5%;left:4%;pointer-events:none}
 @media(max-height:760px) and (min-width:851px){
- header {gap:3vh;top:3vh;position:static}
+ header {gap:3vh;top:3vh}
  .name h1 {font-size:min(8vw,11vh)}
 }
 @media(max-width:850px){
  main {display:block;max-width:650px;padding:24px 0}
- header {position:static;grid-template-columns:1fr auto;gap:28px 0;margin-bottom:28px}
+ header {position:static;grid-template-columns:1fr auto;align-items:center;gap:24px 0;margin-bottom:28px}
  .resume {grid-area:1/2}
- .name {grid-column:1/-1}
+ .name {grid-column:1/-1;grid-row:2}
+ #jump:not([hidden]) {display:block;grid-area:2/2;align-self:start;justify-self:end;width:6.2em;background:transparent;border:0;padding:.4em 0;text-decoration:underline;text-underline-offset:4px}
  .name h1 {font-size:clamp(64px,16vw,88px)}
  .name .sur {font-size:23px}
  .name p {margin-top:1em;font-size:18px}
@@ -68,7 +69,7 @@ details,.links {margin-top:1.4em}
 summary {cursor:pointer}
 details p {max-width:65ch;margin-top:1em;line-height:1.5}
 select {font:inherit;background:var(--paper);padding:.4em;color:inherit;border:1px solid var(--rule)}
-#sorter img {width:100%;display:block;margin-top:16px}
+#sorter img {width:100%;height:auto;display:block;margin-top:16px}
 .logic,.tree,.pipeline,.phases {padding:4%}
 .examples {display:flex;gap:1.5em;margin-bottom:1.5em}
 .examples button,#play {text-decoration:underline;text-underline-offset:4px}
@@ -88,3 +89,6 @@ textarea {display:block;resize:vertical;width:100%;margin:12px 0;padding:12px;fo
  .tree .row,.chart .row {gap:4px}
  textarea {font-size:16px}
 }
+
+#jump {display:none}
+@media(max-height:640px){header {position:static}}

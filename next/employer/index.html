@@ -27,20 +27,21 @@
       <a href="#mill">Operator decision tree</a>
       <a href="#betaflix">BetaFlix</a>
     </nav>
+    <select id="jump" aria-label="Jump to project" hidden><option value="">Projects</option></select>
     <a class="resume" href="../../Trylen_Stephens_Resume.pdf">Résumé (PDF) ↗</a>
   </header>
   <div class="works">
     <section id="opta">
       <div class="panel trainer">
-        <img src="opta.png" alt="Oblique view of the Opta trainer with a touchscreen above a DIN rail and two feet supporting the frame.">
+        <img src="opta.png" alt="Angled view of the Opta trainer with a touchscreen above a DIN rail and two feet supporting the frame.">
         <canvas hidden tabindex="0" aria-label="Orbit the Opta trainer with the arrow keys or by dragging"></canvas>
         <div class="views" hidden>
-          <button aria-pressed="true">Oblique</button><button aria-pressed="false">Front</button><button aria-pressed="false">Side</button>
+          <button aria-pressed="true">Angled</button><button aria-pressed="false">Front</button><button aria-pressed="false">Side</button>
         </div>
         <small>Assembly view</small>
       </div>
       <h2>Opta PLC trainer</h2>
-      <p>Could an Arduino Opta, its I/O expansion and a power supply share the lab trainer’s rail? I laid out the assembly on a 240 mm DIN rail after checking the fit against the original 200 mm spec.</p>
+      <p>The Arduino Opta, its I/O expansion and the power supply needed about 224 mm with clearance. I modeled a 240 mm DIN rail to replace the trainer’s original 200 mm rail.</p>
       <p class="tools">CadQuery · STEP · Rev B concept with estimated frame and plate dimensions</p>
     </section>
     <section id="heat">
@@ -71,7 +72,7 @@
         </select></label>
         <a href="wiring.svg">Open sheet</a>
       </div>
-      <img loading="lazy" src="wiring.svg" alt="ConVision full wiring drawing">
+      <img width="1760" height="1230" loading="lazy" src="wiring.svg" alt="ConVision full wiring drawing">
       <h2>ConVision sorter</h2>
       <p>Our four-person capstone team combined Jetson Nano vision with a Do-more BRX PLC and three stepper motors to sort screws and bolts. I redrew Matt Williamson’s base CAD drawing, split it into circuits and checked the power budget for each supply.</p>
       <p class="tools">BRX · Jetson Nano · draw.io · Design review drawings with unresolved crossings</p>
@@ -90,7 +91,7 @@
         <div id="rung" aria-live="polite"></div>
       </div>
       <h2>Structured Text to ladder</h2>
-      <p>I built a side-by-side demo to show how a Boolean expression translates into PLC wiring logic. Edit the expression to see AND put contacts in series and OR create parallel paths.</p>
+      <p>I built this demo to show how a Boolean expression translates into PLC wiring logic. Edit the expression to see AND put contacts in series and OR create parallel paths.</p>
       <p class="tools">Structured Text · Ladder logic · JavaScript · SVG</p>
       <div class="panel phases">
         <svg viewBox="0 0 340 204" role="img" aria-label="Start enters Rise. Reaching setpoint switches to Hold. Stop from either phase returns to Idle and clears the heater.">
@@ -179,8 +180,15 @@ sheet.onchange = () => {
 </script>
 <script>
 const links = [...document.querySelectorAll('nav a')];
+const jump = document.querySelector('#jump');
+for (const link of links) jump.add(new Option(link.textContent, link.hash));
+jump.hidden = false;
+jump.onchange = () => {
+  if (jump.value) location.hash = jump.value;
+  jump.selectedIndex = 0;
+};
 function markWork() {
-  const current = links.filter(a => document.querySelector(a.hash)?.getBoundingClientRect().top <= innerHeight * .45).pop() || links[0];
+  const current = innerHeight + scrollY >= document.documentElement.scrollHeight - 2 ? links.at(-1) : links.filter(a => document.querySelector(a.hash)?.getBoundingClientRect().top <= innerHeight * .45).pop() || links[0];
   for (const link of links) {
     if (link === current) link.setAttribute('aria-current','location');
     else link.removeAttribute('aria-current');

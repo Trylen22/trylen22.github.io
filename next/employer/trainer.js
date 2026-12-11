@@ -47,9 +47,17 @@ async function mount() {
     draw();
   }
   buttons.forEach((btn,i) => btn.onclick = () => rotate(...angles[i],i));
-  canvas.onpointerdown = e => canvas.setPointerCapture(e.pointerId);
+  let lastX, lastY;
+  canvas.onpointerdown = e => {
+    lastX = e.clientX;
+    lastY = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  };
   canvas.onpointermove = e => {
-    if (canvas.hasPointerCapture(e.pointerId)) rotate(yaw-e.movementX*.01,pitch+e.movementY*.01);
+    if (!canvas.hasPointerCapture(e.pointerId)) return;
+    rotate(yaw-(e.clientX-lastX)*.01,pitch+(e.clientY-lastY)*.01);
+    lastX = e.clientX;
+    lastY = e.clientY;
   };
   canvas.onkeydown = e => {
     const step = {ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,.15],ArrowDown:[0,-.15]}[e.key];
