@@ -77,10 +77,98 @@
       <p class="tools">BRX · Jetson Nano · draw.io · Design review drawings with unresolved crossings</p>
       <div class="links"><a href="https://trylen22.github.io/convision-power-analysis/">Power analysis</a><a href="../../demos/sorter/">Sorter concept</a></div>
     </section>
+    <section id="logic">
+      <div class="panel logic">
+        <div class="examples">
+          <button value="Y0 := Run AND Heat;">Heater</button>
+          <button value="Lamp := Test OR Fault;">Lamp test</button>
+          <button value="Run := Start AND NOT Stop OR Run AND NOT Stop;">Seal-in</button>
+        </div>
+        <label for="st">Edit Structured Text</label>
+        <textarea id="st" rows="2" maxlength="180" spellcheck="false" autocapitalize="off">Run := Start AND NOT Stop OR Run AND NOT Stop;</textarea>
+        <small>One assignment · AND, OR, NOT · Up to eight characters per tag</small>
+        <div id="rung" aria-live="polite"></div>
+      </div>
+      <h2>Structured Text to ladder</h2>
+      <p>I built a side-by-side demo to show how a Boolean expression translates into PLC wiring logic. Edit the expression to see AND put contacts in series and OR create parallel paths.</p>
+      <p class="tools">Structured Text · Ladder logic · JavaScript · SVG</p>
+      <div class="panel phases">
+        <svg viewBox="0 0 340 204" role="img" aria-label="Start enters Rise. Reaching setpoint switches to Hold. Stop from either phase returns to Idle and clears the heater.">
+          <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#efeae2"/></marker></defs>
+          <g fill="none" stroke="#efeae2">
+            <rect x="120" y="12" width="100" height="39" rx="20"/>
+            <rect x="9" y="140" width="100" height="47"/>
+            <rect x="231" y="140" width="100" height="47"/>
+            <g marker-end="url(#arrow)">
+              <path d="M120 32H40V139"/><path d="M78 140V76H147V52"/>
+              <path d="M110 164H230"/><path d="M281 140V32H221"/>
+            </g>
+          </g>
+          <g fill="currentColor" font-size="16"><text x="170" y="37">Idle</text><text x="59" y="169">Rise</text><text x="281" y="169">Hold</text></g>
+          <g fill="#f5c77e" font-size="13"><text x="79" y="23">Start</text><text x="110" y="68">Stop</text><text x="252" y="23">Stop</text><text x="170" y="154">At setpoint</text></g>
+        </svg>
+      </div>
+      <h2>The heater’s two phases</h2>
+      <p>In an earlier lab I cut heat 12.8°F below target to let the probe coast. Once it reached the setpoint, a latched phase bit switched control to separate on and off thresholds.</p>
+      <p class="tools">Do-more ladder logic · C3 phase bit · Y0 heater output</p>
+    </section>
+    <section id="mill">
+      <figure class="panel tree">
+        <div class="examples">
+          <button aria-pressed="true">Sample A</button><button aria-pressed="false">Sample B</button><button aria-pressed="false">Sample C</button>
+        </div>
+        <svg viewBox="0 0 340 230" aria-hidden="true">
+          <g fill="none" stroke="currentColor">
+            <path d="M170 39V57H58V84"/><path d="M170 39V57H233V84"/>
+            <path d="M233 112V141H164V171"/><path d="M233 112V141H290V171"/>
+          </g>
+          <g fill="currentColor" font-size="12">
+            <text x="96" y="50">No</text><text x="214" y="50">Yes</text>
+            <text x="186" y="134">No</text><text x="268" y="134">Yes</text>
+          </g>
+          <g fill="currentColor" font-size="15">
+            <text x="170" y="29">Reading above 50?</text>
+            <text x="58" y="103">Keep watching</text><text x="233" y="103">Repeat above 50?</text>
+            <text x="164" y="191">Check sensor</text><text x="290" y="191">Flag trend</text>
+          </g>
+        </svg>
+        <div class="row"><span role="status"></span><button id="play">Replay path</button></div>
+        <figcaption>illustrative data</figcaption>
+      </figure>
+      <h2>Operator decision tree</h2>
+      <p>With a Louisiana Tech research team, I animated how an operator at a Louisiana sawmill could work from an unusual reading to the next check. This example uses invented readings and rules.</p>
+      <p class="tools">Python · Manim</p>
+    </section>
+    <section id="betaflix">
+      <div class="panel pipeline">
+        <svg viewBox="0 0 340 286" role="img" aria-label="A question about a handbook figure goes to the model with the figure. Compare its answer to a reference read from that same figure.">
+          <g fill="none" stroke="currentColor">
+            <g transform="translate(23 16)">
+              <path d="M0 0H51L65 14V76H0Z M51 0V14H65 M10 15H40 M10 22H32 M10 64H55 M10 58V32H55V58Z M10 41H55 M10 50H55 M25 32V58 M40 32V58"/>
+            </g>
+            <g marker-end="url(#arrow)">
+              <path d="M55 92V144"/><path d="M89 57H270V144"/>
+              <path d="M55 169V211H170V234"/><path d="M270 169V211H170V234"/>
+            </g>
+          </g>
+          <g fill="currentColor" font-size="15">
+            <text x="189" y="31">FAA handbook figure</text><text x="189" y="48">+ question</text>
+            <text x="60" y="162">Model answer</text><text x="269" y="162">Reference</text>
+            <text x="170" y="257" fill="#f5c77e">Compare answers</text>
+          </g>
+        </svg>
+      </div>
+      <h2>BetaFlix</h2>
+      <p>From January 2024 to mid-2026, I worked on a retrieval-augmented chatbot server under Dr. O’Neal. I evaluated how well models read diagrams, tables and figures from public-domain FAA Aviation Maintenance Technician handbooks.</p>
+      <p class="tools">Retrieval-augmented generation (RAG) · Visual question answering</p>
+    </section>
+    <div class="row"><a href="#opta">Back to trainer ↑</a><a href="../../demos/">All demos</a></div>
   </div>
 </main>
 <script type="module" src="trainer.js"></script>
 <script type="module" src="heat.js"></script>
+<script type="module" src="ladder.js"></script>
+<script type="module" src="tree.js"></script>
 <script>
 const sheet = document.querySelector("#sorter select");
 sheet.onchange = () => {

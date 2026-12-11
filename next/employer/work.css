@@ -69,3 +69,22 @@ summary {cursor:pointer}
 details p {max-width:65ch;margin-top:1em;line-height:1.5}
 select {font:inherit;background:var(--paper);padding:.4em;color:inherit;border:1px solid var(--rule)}
 #sorter img {width:100%;display:block;margin-top:16px}
+.logic,.tree,.pipeline,.phases {padding:4%}
+.examples {display:flex;gap:1.5em;margin-bottom:1.5em}
+.examples button,#play {text-decoration:underline;text-underline-offset:4px}
+.examples button[aria-pressed=true],.logic button:hover,.lit {color:var(--light)}
+textarea {display:block;resize:vertical;width:100%;margin:12px 0;padding:12px;font:16px/1.6 monospace;background:#131312;color:var(--light);border:1px solid #68655e}
+#rung {display:grid;place-items:center;min-height:160px;margin-top:20px}
+.panel svg {display:block;margin:auto;width:100%;max-width:520px;text-anchor:middle}
+#rung svg {stroke:currentColor;stroke-width:1.6;fill:none}
+#rung text {fill:currentColor;stroke:none;font:13px monospace}
+.phases {margin-top:4em}
+.tree .examples {margin-bottom:0}
+.tree figcaption {color:var(--paper);font-size:14px;margin-top:10px}
+.tree path.lit {stroke-width:2}
+@media(max-width:460px){
+ .examples,.legend,.chart button,.tree .row {font-size:14px;gap:1em}
+ .legend span::before {width:15px}
+ .tree .row,.chart .row {gap:4px}
+ textarea {font-size:16px}
+}
