@@ -26,7 +26,12 @@
   body.open .eye{transform:scale(var(--zoom))}
   body.open .film{clip-path:circle(150vmax at var(--px) var(--py))}
   body.open .hint{opacity:0}
-  body.open .credit{opacity:1}
+  body.open .credit{opacity:1;bottom:58px;font-size:13px;color:var(--ink);background:#000;width:fit-content;max-width:92vw}
+  .next{position:fixed;bottom:12px;left:clamp(16px,4vw,48px);color:var(--ink);font-size:16px;padding:10px 0;text-underline-offset:4px}
+  @media(prefers-reduced-motion:reduce){
+    *{transition:none!important}
+    body.open .eye{transform:none}
+  }
 </style>
 </head>
 <body>
@@ -36,11 +41,12 @@
   <img class="eye" src="eye.jpg" alt="Bazarov's eye. The name is reflected in its pupil, and veins, rings and cut-away anatomy surround it.">
 </picture>
 <button class="pupil" type="button" aria-label="Open the eye"></button>
-<video class="film" src="door.mp4" muted playsinline preload="auto"
+<video class="film" src="door.mp4" muted playsinline preload="metadata"
   aria-label="The pupil opens and the Night desk grove, the desktop's folders drawn as spreading veins, grows out of it"></video>
 <p class="hint">click the pupil</p>
 <p class="credit">Recorded on the desktop it opens. Eye: <i>Eye Contact</i>, Jordan Whitfield (CC0).
   Figure: Vesalius, 1543, Wellcome Collection (CC BY 4.0).</p>
+<a class="next" href="../mermaid/" hidden>Watch the mermaid</a>
 <script>
 // Where the pupil sits in each picture (from art/eye/out/*.json), as [x, y, radius] in that picture's pixels.
 const PICS = { wide: { hit: [960, 518, 104], size: [1920, 1080] }, tall: { hit: [585, 1165, 148], size: [1170, 2532] } };
@@ -60,6 +66,7 @@ function open() {
   film.currentTime = 0; film.play().catch(() => {});
   document.body.classList.add('open');
   btn.hidden = true;
+  document.querySelector('.next').hidden = false;
 }
 btn.addEventListener('click', open);
 // as on the desktop: typing the name opens it too

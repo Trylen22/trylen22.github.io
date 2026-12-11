@@ -16,8 +16,9 @@
   .back:hover{opacity:1;text-decoration:underline}
   .play{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;background:var(--ink);color:#111110;border:0;cursor:pointer;
     font:500 15px var(--font);padding:11px 26px;border-radius:999px;transition:opacity .4s}
-  body.playing .play{opacity:0;pointer-events:none}
-  .credit{position:fixed;left:clamp(16px,4vw,48px);right:clamp(16px,4vw,48px);bottom:16px;z-index:3;font-size:11px;line-height:1.4;color:var(--dim)}
+  body.playing .play{top:10px;left:auto;right:4vw;transform:none;font-size:14px;padding:8px 14px}
+  @media(prefers-reduced-motion:reduce){.play{transition:none}}
+  .credit{position:fixed;left:clamp(16px,4vw,48px);right:clamp(16px,4vw,48px);bottom:16px;z-index:3;font-size:13px;line-height:1.4;color:var(--ink);background:rgba(0,0,0,.82);padding:6px;width:fit-content;max-width:92vw}
 </style>
 </head>
 <body>
@@ -26,10 +27,6 @@
   aria-label="A mermaid with a city for a crown grows out of the dark in ink, veins and colonies spreading from her eye; the name Bazarov is written on her forehead"></video>
 <button class="play" type="button">Play ↳</button>
 <p class="credit">After <i>Mermaid</i> by Malene T. Laugesen (2015), redrawn in code by the Bazarov idle screen and shown with her permission.</p>
-<script>
-const v = document.querySelector('video'), b = document.querySelector('.play');
-b.addEventListener('click', () => { v.currentTime = 0; v.play(); document.body.classList.add('playing'); });
-v.addEventListener('click', () => { if (v.paused) { v.play(); document.body.classList.add('playing'); } else { v.pause(); document.body.classList.remove('playing'); } });
-</script>
+<script src="../film.js"></script>
 </body>
 </html>

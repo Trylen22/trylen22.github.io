@@ -1,20 +1,19 @@
 @font-face {
-  font-family: "Geist Serif";
-  src: local("Geist Serif"), url("/_shared/geist-serif.ttf") format("truetype");
+  font-family: "Inter";
+  src: url("fonts/inter.ttf") format("truetype");
   font-display: swap;
 }
 
 :root {
   color-scheme: dark;
   --bg: #000;
-  --fg: #e8edf2;
-  --dim: #8592a3;
-  --faint: #3a4250;
+  --fg: #efeae2;
+  --dim: #b5b1ac;
+  --faint: #64615e;
   --line: rgba(255, 255, 255, 0.12);
-  --cyan: #3dd6f5;
-  --amber: #ffb020;
+  --amber: #f5c77e;
   --paper: #f4efe4;
-  --serif: "Geist Serif", Georgia, "Iowan Old Style", serif;
+  --font: "Inter", system-ui, sans-serif;
   --mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, monospace;
 }
 
@@ -28,7 +27,7 @@ body {
   min-height: 100%;
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--serif);
+  font-family: var(--font);
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -48,15 +47,13 @@ body {
 
 .kicker {
   margin: 0;
-  font-size: 12px;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
+  font-size: 14px;
   color: var(--dim);
 }
 
 .kicker b {
   font-weight: 400;
-  color: var(--cyan);
+  color: var(--amber);
   margin-right: 14px;
 }
 
@@ -87,7 +84,7 @@ body {
 
 @media (min-width: 900px) {
   .stage {
-    grid-template-columns: minmax(0, 640px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
     grid-template-areas: "fig form" "fig shelf";
     grid-template-rows: auto 1fr;
     column-gap: 40px;
@@ -130,9 +127,7 @@ figure {
   padding: 8px 12px;
   background: rgba(0, 0, 0, 0.72);
   color: var(--amber);
-  font-size: 12px;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
+  font-size: 14px;
   pointer-events: none;
 }
 
@@ -177,9 +172,7 @@ figcaption {
   display: inline-block;
   min-width: 5.6em;
   font-size: 11px;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--cyan);
+  color: var(--amber);
 }
 
 .controls {
@@ -191,10 +184,8 @@ figcaption {
 .shelf h2 {
   display: block;
   margin: 0 0 8px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 400;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
   color: var(--dim);
 }
 
@@ -205,14 +196,14 @@ textarea {
   padding: 12px 14px;
   border: 1px solid var(--faint);
   border-radius: 0;
-  background: #0a0c10;
+  background: #000;
   color: var(--fg);
-  font: 400 17px/1.4 var(--serif);
+  font: 400 17px/1.4 var(--font);
 }
 
 textarea:focus {
   outline: none;
-  border-color: var(--cyan);
+  border-color: var(--amber);
 }
 
 .actions {
@@ -224,13 +215,11 @@ textarea:focus {
 
 button {
   appearance: none;
-  border: 1px solid var(--cyan);
+  border: 1px solid var(--amber);
   border-radius: 0;
-  background: var(--cyan);
+  background: var(--amber);
   color: #000;
-  font: 400 13px/1 var(--serif);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font: 400 15px/1 var(--font);
   padding: 13px 18px;
   min-height: 44px;
   cursor: pointer;
@@ -248,8 +237,8 @@ button:hover {
 }
 
 button.ghost:hover {
-  border-color: var(--cyan);
-  color: var(--cyan);
+  border-color: var(--amber);
+  color: var(--amber);
 }
 
 button:disabled {
@@ -281,7 +270,7 @@ button:disabled {
 
 .chip:hover {
   color: var(--fg);
-  border-color: var(--cyan);
+  border-color: var(--amber);
 }
 
 .shelf {
@@ -326,7 +315,7 @@ button:disabled {
 }
 
 .saved-open:hover {
-  border-color: var(--cyan);
+  border-color: var(--amber);
 }
 
 .saved-open img {
@@ -380,3 +369,5 @@ body.bare .stage {
   padding: 0;
   border: 0;
 }
+
+#gallery-back { display: inline-block; padding: 10px 0 24px; color: var(--fg); }

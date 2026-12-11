@@ -16,7 +16,8 @@
   .back:hover{text-decoration:underline}
   .play{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;background:var(--ink);color:#f4efe4;border:0;cursor:pointer;
     font:500 15px var(--font);padding:11px 26px;border-radius:999px;transition:opacity .4s}
-  body.playing .play{opacity:0;pointer-events:none}
+  body.playing .play{top:10px;left:auto;right:4vw;transform:none;font-size:14px;padding:8px 14px}
+  @media(prefers-reduced-motion:reduce){.play{transition:none}}
 </style>
 </head>
 <body>
@@ -24,11 +25,6 @@
 <video src="bloom.mp4" poster="poster.jpg" playsinline preload="metadata"
   aria-label="A hibiscus painted in watercolor by code, wash by wash and vein by vein, to a piano score"></video>
 <button class="play" type="button">Play with sound ↳</button>
-<script>
-const v = document.querySelector('video'), b = document.querySelector('.play');
-b.addEventListener('click', () => { v.currentTime = 0; v.play(); document.body.classList.add('playing'); });
-v.addEventListener('click', () => { if (v.paused) { v.play(); document.body.classList.add('playing'); } else { v.pause(); document.body.classList.remove('playing'); } });
-v.addEventListener('ended', () => { document.body.classList.remove('playing'); b.textContent = 'Play again ↳'; });
-</script>
+<script src="../../film.js"></script>
 </body>
 </html>
