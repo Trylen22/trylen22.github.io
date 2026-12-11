@@ -73,3 +73,41 @@ I ruled out repeating the front's pair of panels down the gallery. That would pu
 I followed the root redirect, entered through the cat, watched the scan and full shelf transfer, tested pause, Back, repeat entry, Escape, section links and keyboard activation, opened the pupil and both films, and loaded the six paint works. I compared the original eye, painting and mermaid credit markup, checked local HTML links and verified all 16 PNG dimensions. The front, observer, wall and studio fit at widths of 320, 390, 768, 900, 1024 and 1440 pixels.
 
 These are Chrome viewport checks on the RTX 4070. Actual phone GPU speed, battery use and mobile Safari remain unmeasured. The live 3D scenes still use Three.js from jsDelivr. I blocked that host to verify the gallery and recording fallback. The prompt studio still needs its external p5.js script. The new captions are my draft of Trylen’s voice.
+
+## Employer page
+
+### Before you publish
+
+- [ ] Approve the first-person copy, project credits and tools. Confirm the current résumé PDF and the existing demo links are still the ones to share.
+- [ ] Confirm permission to distribute the simplified Arduino component geometry and the trainer concept. Check the 240 mm proposal and estimated frame and plate dimensions.
+- [ ] Approve the course work for public display, including the A5 temperature series, PID assumptions, Lab 2 thresholds and adapted ladder demo.
+- [ ] Confirm ConVision team approval, Matt Williamson’s base CAD credit and Trylen’s redraw, circuit split and power analysis credit. Review the flagged wire crossings, preliminary supply assumptions and public power link before releasing the sheets.
+- [ ] Clear the anonymous sawmill description and synthetic walkthrough with the research team under Dr. Mike. No company or employee is named on the page.
+- [ ] Confirm the BetaFlix dates, Dr. O’Neal credit, public project name and high-level description. Check that the conceptual evaluation diagram is appropriate to share.
+
+### What’s on the sheet
+
+I moved the résumé beside the front door and put the trainer behind it. The first thing a visitor can do is turn the assembly. I simplified the Rev B assembly mesh to a 311 KB GLB and used the same normal and depth renderer as the arm. It redraws on interaction and resize. The static view comes from that renderer. The trainer remains a layout study.
+
+The heat plot takes the nearest logged Temp value to each elapsed second from 0 through 180 in Final_A5.csv. The peak in that sample is 112.93°F. The simulation starts at the same temperature and gains. It combines the three-sample average and integral limits from pid_simulator.py with the heat and loss constants from find_optimal_pid.py. The measured overshoot that the model misses is worth seeing.
+
+The sorter includes the color redraw and four individual circuit sheets. The ladder source paired examples with prepared rungs. I kept its contact and coil drawings and added a parser for one Boolean assignment with AND, OR and NOT. It accepts up to four parallel branches of four contacts each. The separate state diagram follows the Lab 2 rise and hold logic.
+
+**Mill confidentiality.** The source animation describes site-specific operating decisions and identifies equipment. I excluded all three recordings and all source assets. The new animation only borrows the idea of following a branch. Its readings, threshold, checks and outcomes are invented and captioned “illustrative data”.
+
+**BetaFlix confidentiality.** I used the supplied description and drew a generic figure-to-answer comparison. The page contains no private repository material, actual evaluation items, handbook extracts or results.
+
+### Before and after
+
+| View | Desktop 1440×900 | Phone 390×844 |
+| --- | --- | --- |
+| Door before, 5e84d41 | [![Before](docs/astra-review/door-before-desktop.png)](docs/astra-review/door-before-desktop.png) | [![Before](docs/astra-review/door-before-phone.png)](docs/astra-review/door-before-phone.png) |
+| Door after | [![After](docs/astra-review/door-after-desktop.png)](docs/astra-review/door-after-desktop.png) | [![After](docs/astra-review/door-after-phone.png)](docs/astra-review/door-after-phone.png) |
+| New Employer page | [![Opta](docs/astra-review/employer-desktop.png)](docs/astra-review/employer-desktop.png) | [![Opta](docs/astra-review/employer-phone.png)](docs/astra-review/employer-phone.png) |
+| Heat control | [![PID](docs/astra-review/heat-desktop.png)](docs/astra-review/heat-desktop.png) | [![PID](docs/astra-review/heat-phone.png)](docs/astra-review/heat-phone.png) |
+
+### Checks and limits
+
+Chrome reported ANGLE Vulkan on the NVIDIA GeForce RTX 4070 Laptop GPU. I routed local requests to checkout files in Playwright. I followed the Employer door, changed views, dragged and used arrow keys, checked all three gains and reset, decoded each wiring sheet, entered valid and invalid logic, exercised all three paths and replayed with reduced motion. Blocking jsDelivr left the static assembly visible and the converter functional. The power analysis returned HTTP 200.
+
+I checked horizontal fit at 320, 390, 768, 851, 900, 1024 and 1440 pixels. Phone captures use Chrome touch emulation at 1×. Physical phone performance and mobile Safari remain untested. The page is static and requires no build. Inter Tight uses Google Fonts and live orbit uses the existing Three.js CDN.
