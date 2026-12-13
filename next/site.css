@@ -41,13 +41,7 @@
   .front{display:grid;gap:clamp(32px,5vw,96px);max-width:1680px;margin:auto;
     padding:clamp(40px,6vw,96px) clamp(16px,5vw,88px);min-height:100svh;align-content:center;grid-template-columns: .84fr 1.16fr}
   .front .name h1{font-size:min(15.5vw,260px)}
-  .front .name p{margin:0 0 0 .35em;max-width:40ch;font-size:clamp(15px,1.1vw,19px);line-height:1.45}
-  .front .name .pre{color:var(--soft);margin-bottom:2.2em}
-  .front .letter{margin-top:2.6em}
-  .front .letter p+p{margin-top:.85em}
-  .front .letter cite{font-style:normal;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-  .front .letter .sign{margin-top:.2em;padding-left:9em}
-  .front .doors{position:sticky;top:clamp(24px,4vw,64px);align-self:start}
+  .front .name p{margin:3em 0 0 .35em;max-width:34ch;font-size:clamp(16px,1.25vw,21px);line-height:1.4}
   .doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:24px clamp(14px,1.6vw,28px)}
   .doors h2{grid-column:1/-1;font-size:clamp(18px,1.55vw,26px);font-weight:400;letter-spacing:-.02em}
   .doors a{color:inherit;text-underline-offset:4px}
@@ -60,19 +54,34 @@
   .door:hover span,.projects a:hover{text-decoration-thickness:2px}
   .door span::after{content:"↗" / "";display:inline-block;margin-left:.5em}
   .projects{display:flex;gap:0 1.2em;flex-wrap:wrap;color:var(--soft)}
-  .veil{transition-duration:.5s}
+  html{scroll-behavior:smooth}
+  .toword,.word .up{display:inline-block;color:var(--soft);font-size:clamp(14px,1.1vw,18px);padding:8px 0;text-underline-offset:4px}
+  .toword{margin:1.2em 0 0 .4em}
+  .toword::after{content:"↓" / "";display:inline-block;margin-left:.5em}
+  .word .up::after{content:"↑" / "";display:inline-block;margin-left:.5em}
+  .toword:hover,.word .up:hover{text-decoration-thickness:2px}
+  .word{display:grid;grid-template-columns:.84fr 1.16fr;gap:clamp(32px,5vw,96px);max-width:1680px;margin:auto;
+    padding:clamp(48px,7vw,120px) clamp(16px,5vw,88px) clamp(72px,10vw,160px);position:relative}
+  .word::before{content:"";position:absolute;top:0;left:clamp(16px,5vw,88px);right:clamp(16px,5vw,88px);border-top:1px solid var(--rule)}
+  .word h2{font-size:clamp(18px,1.55vw,26px);font-weight:400;letter-spacing:-.02em;padding-left:.3em}
+  .letter{max-width:46ch;font-size:clamp(17px,1.45vw,24px);line-height:1.45;letter-spacing:-.01em}
+  .letter p+p{margin-top:1em}
+  .letter cite{font-style:normal;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+  .letter .sign{margin-top:.3em;padding-left:8em}
+  .word .up{margin-top:2.4em}
   @media(max-width:850px){
     .front{grid-template-columns:1fr;max-width:660px;padding-block:24px;gap:28px}
     .front .name h1{font-size:min(27vw,160px)}
-    .front .name p{margin-left:0;max-width:41ch}
-    .front .name .pre{margin-bottom:22px}
-    .front .letter{margin-top:24px}
-    .front .doors{position:static}
+    .front .name p{margin:20px 0 0;max-width:41ch}
     .doors{row-gap:14px}
     .door h3{min-height:2.08em;margin-bottom:0;text-wrap:balance}
     .projects{flex-direction:column;align-items:start}
+    .toword{margin:8px 0 0}
+    .word{grid-template-columns:1fr;max-width:660px;gap:18px;padding-block:36px 64px}
+    .word h2{padding-left:0}
   }
   @media(prefers-reduced-motion:reduce){
     *,*::before,*::after{transition:none!important;animation:none!important}
+    html{scroll-behavior:auto}
     .wall .work:hover img{transform:none}
   }
