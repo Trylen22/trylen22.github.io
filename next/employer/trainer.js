@@ -93,7 +93,16 @@ async function mount() {
     buttons.forEach((button,i) => button.setAttribute('aria-pressed',i === selected));
     draw();
   }
-  buttons.forEach((btn,i) => btn.onclick = () => rotate(...angles[i],i));
+  const wiring = host.querySelector('.wiring'), note = host.querySelector('small');
+  wiring.style.cursor = 'zoom-in';
+  wiring.onclick = () => window.open(wiring.src, '_blank', 'noopener');
+  function showWiring(on) {
+    wiring.hidden = !on; canvas.hidden = on;
+    note.textContent = on ? 'Wiring diagram, rev 5 · click to enlarge' : 'Drag to orbit';
+  }
+  buttons.forEach((btn,i) => btn.onclick = btn.classList.contains('elec')
+    ? () => { showWiring(true); buttons.forEach((b,j) => b.setAttribute('aria-pressed', j === i)); }
+    : () => { showWiring(false); rotate(...angles[i],i); });
   let lastX, lastY;
   canvas.onpointerdown = e => {
     lastX = e.clientX;

@@ -28,6 +28,7 @@ section>p {font-size:clamp(17px,1.4vw,22px);line-height:1.43;max-width:60ch;text
 .trainer {aspect-ratio:1.56}
 .trainer img,.trainer canvas {position:absolute;width:100%;height:100%;object-fit:contain}
 .trainer canvas {touch-action:pan-y;cursor:grab}
+.trainer .wiring {padding:4% 3% 9% 16%;box-sizing:border-box;filter:invert(1) hue-rotate(180deg) contrast(1.05)}
 .trainer canvas:active {cursor:grabbing}
 .views {position:absolute;left:4%;top:5%}
 .views button {display:block;font-size:15px}
