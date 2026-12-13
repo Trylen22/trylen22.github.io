@@ -41,7 +41,13 @@
   .front{display:grid;gap:clamp(32px,5vw,96px);max-width:1680px;margin:auto;
     padding:clamp(40px,6vw,96px) clamp(16px,5vw,88px);min-height:100svh;align-content:center;grid-template-columns: .84fr 1.16fr}
   .front .name h1{font-size:min(15.5vw,260px)}
-  .front .name p{margin:3em 0 0 .35em;max-width:34ch;font-size:clamp(16px,1.25vw,21px);line-height:1.4}
+  .front .name p{margin:0 0 0 .35em;max-width:40ch;font-size:clamp(15px,1.1vw,19px);line-height:1.45}
+  .front .name .pre{color:var(--soft);margin-bottom:2.2em}
+  .front .letter{margin-top:2.6em}
+  .front .letter p+p{margin-top:.85em}
+  .front .letter cite{font-style:normal;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  .front .letter .sign{margin-top:.2em;padding-left:9em}
+  .front .doors{position:sticky;top:clamp(24px,4vw,64px);align-self:start}
   .doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:24px clamp(14px,1.6vw,28px)}
   .doors h2{grid-column:1/-1;font-size:clamp(18px,1.55vw,26px);font-weight:400;letter-spacing:-.02em}
   .doors a{color:inherit;text-underline-offset:4px}
@@ -58,7 +64,10 @@
   @media(max-width:850px){
     .front{grid-template-columns:1fr;max-width:660px;padding-block:24px;gap:28px}
     .front .name h1{font-size:min(27vw,160px)}
-    .front .name p{margin:20px 0 0;max-width:41ch}
+    .front .name p{margin-left:0;max-width:41ch}
+    .front .name .pre{margin-bottom:22px}
+    .front .letter{margin-top:24px}
+    .front .doors{position:static}
     .doors{row-gap:14px}
     .door h3{min-height:2.08em;margin-bottom:0;text-wrap:balance}
     .projects{flex-direction:column;align-items:start}
