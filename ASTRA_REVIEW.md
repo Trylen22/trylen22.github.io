@@ -78,7 +78,7 @@ These are Chrome viewport checks on the RTX 4070. Actual phone GPU speed, batter
 
 ### Before you publish
 
-- [ ] Confirm Lucien (BetaFlix) is comfortable being named as co-developer of bf-eval on a public page.
+- [x] Lucien (BetaFlix) named as co-developer of bf-eval: owner confirmed this is fine (12/13).
 - [ ] Approve the first-person copy, project credits and tools. Confirm the current résumé PDF and the existing demo links are still the ones to share.
 - [ ] Confirm permission to distribute the simplified Arduino component geometry and the trainer concept. Check the 240 mm proposal and estimated frame and plate dimensions.
 - [ ] Approve the course work for public display, including the A5 temperature series, PID assumptions, Lab 2 thresholds and adapted ladder demo.
